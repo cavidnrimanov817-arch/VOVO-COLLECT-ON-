@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOVO COLLECTION | Luxury Boutique</title>
+<style>
+:root {
+  --blue:#8ed5f5;
+  --darkblue:#174b70;
+  --gold:#c5a46d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eaf8ff;color:#173d57}
+#intro{
+ position:fixed;inset:0;z-index:1000;
+ background:radial-gradient(circle,#b8eaff,#4389b5);
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ transition:opacity 1.2s
+}
+.tiger{width:190px;height:190px;animation:appear 2s}
+.eye{animation:glow 1.5s infinite alternate}
+@keyframes glow{
+ from{fill:#650000}
+ to{fill:red;filter:drop-shadow(0 0 12px red)}
+}
+@keyframes appear{
+ from{transform:scale(.5);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.intro-title{
+ margin-top:20px;letter-spacing:7px;
+ font-family:Georgia,serif;font-size:25px;color:white
+}
+header{
+ text-align:center;padding:30px 15px;
+ background:linear-gradient(120deg,#d9f3ff,#8ed5f5)
+}
+.logo{
+ font-family:Georgia,serif;font-size:43px;
+ letter-spacing:8px;color:#174b70
+}
+.subtitle{letter-spacing:6px;font-size:12px;margin-top:9px}
+nav{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:10px;padding:18px;background:white;
+ box-shadow:0 4px 15px #8ab9d533
+}
+nav button{
+ background:transparent;border:0;color:#174b70;
+ padding:10px 14px;cursor:pointer;font-size:12px
+}
+nav button:hover{color:#b18b4e}
+.hero{
+ min-height:330px;padding:70px 20px;text-align:center;
+ background:radial-gradient(circle at 50% 30%,white,#c3eaff 65%,#8ed5f5)
+}
+.hero h1{
+ font-family:Georgia,serif;font-size:clamp(30px,6vw,55px);
+ letter-spacing:5px;color:#174b70
+}
+.hero p{margin-top:20px;letter-spacing:3px;font-size:12px}
+section{padding:45px 20px}
+.section-title{
+ text-align:center;font-family:Georgia,serif;
+ font-size:30px;margin-bottom:30px
+}
+.categories{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;margin-bottom:30px
+}
+.categories button{
+ padding:11px 20px;border:1px solid #8ed5f5;
+ background:white;color:#174b70;cursor:pointer;border-radius:20px
+}
+.categories button:hover{background:#8ed5f5}
+.products{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:25px;max-width:1200px;margin:auto
+}
+.product{
+ background:white;padding:12px;border-radius:12px;
+ box-shadow:0 5px 20px #174b7015;transition:.3s
+}
+.product:hover{transform:translateY(-7px)}
+.product img{
+ width:100%;height:230px;object-fit:cover;border-radius:8px
+}
+.product h3{margin-top:14px}
+.price{color:#ad8750;font-weight:bold;margin:12px 0}
+.order{
+ display:block;text-align:center;text-decoration:none;
+ background:#174b70;color:white;padding:12px;border-radius:5px
+}
+#admin{
+ display:none;max-width:650px;margin:30px auto;
+ padding:25px;background:white;border-radius:12px
+}
+#admin input,#admin textarea,#admin select{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #b8dced;border-radius:5px
+}
+.admin-button{
+ background:#174b70;color:white;padding:13px 20px;
+ border:0;cursor:pointer;margin-top:10px;border-radius:5px
+}
+.delete{
+ background:#a42d2d;color:white;border:0;
+ padding:8px 12px;margin-top:10px;cursor:pointer
+}
+.brand{background:#d7f0ff;text-align:center;line-height:2}
+footer{
+ background:#174b70;color:white;padding:35px;
+ text-align:center;letter-spacing:2px
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+<svg class="tiger" viewBox="0 0 200 200">
+<path d="M30 65 L18 20 L70 45 Q100 25 130 45 L182 20 L170 65 Q195 120 155 160 L100 190 L45 160 Q5 120 30 65Z" fill="#174b70" stroke="white" stroke-width="3"/>
+<path d="M40 70 L75 90 L55 105 M160 70 L125 90 L145 105" stroke="#8ed5f5" stroke-width="7" fill="none"/>
+<path d="M65 100 L90 110 M135 100 L110 110" stroke="white" stroke-width="5"/>
+<ellipse class="eye" cx="72" cy="105" rx="8" ry="5"/>
+<ellipse class="eye" cx="128" cy="105" rx="8" ry="5"/>
+<path d="M85 140 L100 150 L115 140" stroke="white" stroke-width="4" fill="none"/>
+<path d="M100 115 L90 130 L110 130Z" fill="#8ed5f5"/>
+</svg>
+<div class="intro-title">VOVO COLLECTION</div>
+</div>
+
+<header>
+<div class="logo">VOVO CO</div>
+<div class="subtitle">LUXURY COLLECTION</div>
+</header>
+
+<nav>
+<button onclick="showSection('brand')">BRAND</button>
+<button onclick="showSection('home')">HOME</button>
+<button onclick="filterProducts('Perfume')">PERFUME</button>
+<button onclick="filterProducts('All')">ONLINE CATALOG</button>
+<button onclick="showSection('catalog')">SHOPPING</button>
+<button onclick="filterProducts('Watches')">WATCHES</button>
+<button onclick="showSection('contact')">APPLICATION</button>
+<button onclick="toggleAdmin()">ADMIN</button>
+</nav>
+
+<div id="home" class="hero">
+<h1>VOVO COLLECTION</h1>
+<p>THE ART OF LUXURY · EST. DUBAI</p>
+</div>
+
+<section id="catalog">
+<h2 class="section-title">OUR COLLECTION</h2>
+<div class="categories">
+<button onclick="filterProducts('All')">ALL</button>
+<button onclick="filterProducts('Perfume')">PERFUME</button>
+<button onclick="filterProducts('Watches')">WATCHES</button>
+<button onclick="filterProducts('Fashion')">FASHION</button>
+<button onclick="filterProducts('Accessories')">ACCESSORIES</button>
+</div>
+<div class="products" id="products"></div>
+</section>
+
+<div id="admin">
+<h2>VOVO ADMIN PANEL</h2>
+<p>Yeni məhsul əlavə et</p>
+<input id="productName" placeholder="Məhsulun adı">
+<input id="productPrice" type="number" placeholder="Qiymət (AZN)">
+<select id="productCategory">
+<option value="Perfume">Perfume</option>
+<option value="Watches">Watches</option>
+<option value="Fashion">Fashion</option>
+<option value="Accessories">Accessories</option>
+</select>
+<textarea id="productDescription" placeholder="Məhsul haqqında məlumat"></textarea>
+<label>Şəkil seç:</label>
+<input id="productImage" type="file" accept="image/*">
+<button class="admin-button" onclick="addProduct()">MƏHSULU ƏLAVƏ ET</button>
+</div>
+
+<section id="brand" class="brand">
+<h2 class="section-title">ABOUT VOVO</h2>
+<p>VOVO CO – LUXURY COLLECTION</p>
+<p>Brendin Dubayda yaradılması haqqında təqdimat.</p>
+<p>Founder & Director: T. Əliyev</p>
+</section>
+
+<section id="contact" style="text-align:center">
+<h2 class="section-title">CONTACT US</h2>
+<p>VOVO COLLECTION</p>
+<p>For orders and information:</p>
+<a class="order" href="https://wa.me/" target="_blank">WHATSAPP CONTACT</a>
+</section>
+
+<footer>
+VOVO COLLECTION
+<p style="margin-top:12px;font-size:11px">THE SIGNATURE OF LUXURY</p>
+</footer>
+
+<script>
+let products=JSON.parse(localStorage.getItem("vovoProducts")||"[]");
+
+setTimeout(()=>{
+ document.getElementById("intro").style.opacity="0";
+ setTimeout(()=>{
+  document.getElementById("intro").style.display="none";
+ },1200);
+},3000);
+
+function toggleAdmin(){
+ const panel=document.getElementById("admin");
+ panel.style.display=panel.style.display==="block"?"none":"block";
+ panel.scrollIntoView({behavior:"smooth"});
+}
+
+function addProduct(){
+ const name=document.getElementById("productName").value;
+ const price=document.getElementById("productPrice").value;
+ const category=document.getElementById("productCategory").value;
+ const description=document.getElementById("productDescription").value;
+ const file=document.getElementById("productImage").files[0];
+
+ if(!name||!price||!file){
+  alert("Məhsulun adını, qiymətini və şəklini əlavə et!");
+  return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=function(e){
+  products.push({
+   id:Date.now(),name,price,category,description,
+   image:e.target.result
+  });
+  saveProducts();
+  document.getElementById("productName").value="";
+  document.getElementById("productPrice").value="";
+  document.getElementById("productDescription").value="";
+  document.getElementById("productImage").value="";
+  alert("Məhsul uğurla əlavə edildi!");
+ };
+ reader.readAsDataURL(file);
+}
+
+function saveProducts(){
+ try{
+  localStorage.setItem("vovoProducts",JSON.stringify(products));
+  renderProducts();
+ }catch(error){
+  alert("Yaddaş dolub. Daha kiçik şəkil seç.");
+ }
+}
+
+function renderProducts(category="All"){
+ const container=document.getElementById("products");
+ container.innerHTML="";
+ const filtered=category==="All"?products:
+ products.filter(p=>p.category===category);
+
+ filtered.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="product";
+
+  const img=document.createElement("img");
+  img.src=p.image;img.alt=p.name;
+
+  const title=document.createElement("h3");
+  title.textContent=p.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=p.description||"";
+
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=p.price+" AZN";
+
+  const order=document.createElement("a");
+  order.className="order";
+  order.href="https://wa.me/";
+  order.target="_blank";
+  order.textContent="SİFARİŞ ET";
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="MƏHSULU SİL";
+  del.onclick=()=>{
+   if(confirm("Məhsulu silmək istəyirsən?")){
+    products=products.filter(x=>x.id!==p.id);
+    saveProducts();
+   }
+  };
+
+  card.append(img,title,desc,price,order,del);
+  container.appendChild(card);
+ });
+}
+
+function filterProducts(category){
+ renderProducts(category);
+ document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+}
+
+function showSection(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+renderProducts();
+</script>
+</body>
+  </html>
+  
