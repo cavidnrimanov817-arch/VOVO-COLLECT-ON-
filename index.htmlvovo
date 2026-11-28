@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOVO COLLECTION | Luxury Maison · Est. Dubai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cobalt: #002FA7;
+    --midnight: #03091E;
+    --deep-navy: #071336;
+    --gold: #D4AF37;
+    --gold-light: #F3E5AB;
+    --cream: #FFFDD0;
+    --white: #FFFFFF;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--midnight);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Üst Marquee Lent */
+  .top-ticker {
+    background: linear-gradient(90deg, var(--midnight), var(--cobalt), var(--midnight));
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+
+  .ticker-content {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Naviqasiya */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(3, 9, 30, 0.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .brand-title {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    background: linear-gradient(135deg, var(--white), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+  }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+  }
+
+  nav a:hover::after {
+    width: 100%;
+  }
+
+  .cart-trigger {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .cart-trigger:hover {
+    background: var(--gold);
+    color: var(--midnight);
+  }
+
+  /* Hero Bölməsi */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(circle at center, var(--cobalt) 0%, var(--deep-navy) 45%, var(--midnight) 85%);
+    position: relative;
+  }
+
+  .panther-emblem {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 0 18px rgba(0, 47, 167, 0.9));
+    animation: pulseGlow 4s infinite alternate;
+  }
+
+  @keyframes pulseGlow {
+    0% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.4)); }
+    100% { transform: scale(1.05); filter: drop-shadow(0 0 25px rgba(0, 47, 167, 1)); }
+  }
+
+  .hero-subtitle {
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 600;
+    letter-spacing: 10px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  }
+
+  .hero p {
+    max-width: 650px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 1.5px;
+    margin-bottom: 36px;
+  }
+
+  .btn-luxury {
+    background: linear-gradient(135deg, var(--cobalt), #001A66);
+    border: 1px solid var(--gold);
+    color: var(--white);
+    padding: 16px 42px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 47, 167, 0.5);
+  }
+
+  .btn-luxury:hover {
+    background: var(--gold);
+    color: var(--midnight);
+    box-shadow: 0 10px 35px rgba(212, 175, 55, 0.5);
+  }
+
+  /* Kolleksiya və Filtr */
+  .section {
+    padding: 90px 6%;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .section-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    letter-spacing: 6px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .gold-line {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto;
+  }
+
+  .filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 45px;
+  }
+
+  .filter-btn {
+    background: rgba(7, 19, 54, 0.7);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--white);
+    padding: 10px 24px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--cobalt);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  /* Məhsul Şəbəkəsi */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 32px;
+  }
+
+  .product-card {
+    background: linear-gradient(160deg, rgba(7, 19, 54, 0.9), rgba(3, 9, 30, 0.98));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 28px;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(0, 47, 167, 0.35);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 4px 10px;
+  }
+
+  .product-visual {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    background: radial-gradient(circle, rgba(0,47,167,0.35) 0%, transparent 70%);
+  }
+
+  .product-category {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .product-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  .product-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .product-price {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--cream);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .add-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--white);
+    padding: 12px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .add-btn:hover {
+    background: var(--cobalt);
+    border-color: var(--white);
+  }
+
+  /* Brend Haqqında */
+  .about-box {
+    background: linear-gradient(135deg, var(--deep-navy), var(--midnight));
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 950px;
+    margin: 0 auto;
+  }
+
+  .about-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .about-box p {
+    font-size: 14px;
+    line-height: 2;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  .signature {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: var(--cream);
+  }
+
+  /* Səbət Modalı */
+  .cart-modal {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 360px;
+    max-width: 90vw;
+    height: 100vh;
+    background: var(--midnight);
+    border-left: 1px solid var(--gold);
+    z-index: 2000;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: right 0.4s ease;
+  }
+
+  .cart-modal.open {
+    right: 0;
+  }
+
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: 15px;
+  }
+
+  .cart-items {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin: 20px 0;
+  }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 13px;
+  }
+
+  /* Footer */
+  footer {
+    background: #01040E;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 50px 6% 30px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .footer-text {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 25px;
+  }
+
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Üst Hərəkətli Lent -->
+  <div class="top-ticker">
+    <div class="ticker-content">
+      VOVO COLLECTION · EST. DUBAI 2010 · HAUTE HORLOGERIE & EXCLUSIVE ELIXIRS · BAKU & DUBAI VIP CONCIERGE · LIMITED EDITION
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand-logo">
+      <svg width="32" height="32" viewBox="0 0 100 100" fill="none">
+        <polygon points="50,8 88,30 78,78 50,94 22,78 12,30" stroke="#D4AF37" stroke-width="3" fill="#002FA7"/>
+        <polygon points="34,42 45,47 34,50" fill="#FFFFFF"/>
+        <polygon points="66,42 55,47 66,50" fill="#FFFFFF"/>
+        <polygon points="44,68 50,74 56,68" fill="#D4AF37"/>
+      </svg>
+      <span class="brand-title">VOVO CO</span>
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Ana Səhifə</a></li>
+        <li><a href="#collection">Kolleksiya</a></li>
+        <li><a href="#maison">Brend Haqqında</a></li>
+        <li><a href="#contact">Əlaqə</a></li>
+      </ul>
+    </nav>
+
+    <button class="cart-trigger" onclick="toggleCart()">Səbət (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <!-- Hero Bölməsi -->
+  <section id="home" class="hero">
+    <svg class="panther-emblem" viewBox="0 0 120 120" fill="none">
+      <polygon points="60,10 105,36 92,92 60,112 28,92 15,36" stroke="#D4AF37" stroke-width="2.5" fill="rgba(0,47,167,0.6)"/>
+      <polyline points="28,32 42,18 48,30" stroke="#D4AF37" stroke-width="2"/>
+      <polyline points="92,32 78,18 72,30" stroke="#D4AF37" stroke-width="2"/>
+      <polygon points="38,52 52,58 38,62" fill="#FFFDD0"/>
+      <polygon points="82,52 68,58 82,62" fill="#FFFDD0"/>
+      <polygon points="52,80 60,88 68,80" fill="#D4AF37"/>
+    </svg>
+
+    <div class="hero-subtitle">The Art of Luxury · Est. Dubai 2010</div>
+    <h1>VOVO ∞ COLLECTION</h1>
+    <p>Dubay zərifliyi və yüksək sənətkarlıq ənənələri ilə yaradılmış eksklüziv qol saatları, nadir eliksir ətirlər və xüsusi dəri aksesuarlar.</p>
+    <a href="#collection" class="btn-luxury">Kolleksiyanı Kəşf Et</a>
+  </section>
+
+  <!-- Kolleksiya -->
+  <section id="collection" class="section">
+    <div class="section-header">
+      <h2>EXCLUSIVE CATALOG</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">Hamısı</button>
+      <button class="filter-btn" onclick="filterProducts('watches', this)">Qol Saatları</button>
+      <button class="filter-btn" onclick="filterProducts('perfume', this)">Ətirlər</button>
+      <button class="filter-btn" onclick="filterProducts('fashion', this)">Dəri & Geyim</button>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Məhsul 1 -->
+      <div class="product-card" data-category="watches">
+        <span class="product-badge">Limited · 900</span>
+        <div class="product-visual">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="36" stroke="#D4AF37" stroke-width="3" fill="#002FA7"/>
+            <circle cx="50" cy="50" r="29" stroke="#FFFDD0" stroke-width="1"/>
+            <line x1="50" y1="50" x2="50" y2="28" stroke="#D4AF37" stroke-width="2.5"/>
+            <line x1="50" y1="50" x2="68" y2="50" stroke="#FFFFFF" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="product-category">Haute Horlogerie</div>
+        <h3 class="product-title">VOVO BLACK PEARL</h3>
+        <p class="product-desc">Sapfir şüşə, brilyant haşiyə və avtomatik İsveçrə mexanizmli eksklüziv xronoqraf.</p>
+        <div class="product-price">4,800 AZN</div>
+        <button class="add-btn" onclick="addToCart('VOVO BLACK PEARL', 4800)">Səbətə Əlavə Et</button>
+      </div>
+
+      <!-- Məhsul 2 -->
+      <div class="product-card" data-category="perfume">
+        <span class="product-badge">Extrait de Parfum</span>
+        <div class="product-visual">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <rect x="32" y="34" width="36" height="52" rx="4" stroke="#D4AF37" stroke-width="2.5" fill="#002FA7"/>
+            <rect x="42" y="20" width="16" height="14" stroke="#D4AF37" stroke-width="2" fill="#03091E"/>
+            <text x="50" y="64" fill="#FFFDD0" font-size="9" text-anchor="middle" font-family="Cinzel">VOVO</text>
+          </svg>
+        </div>
+        <div class="product-category">Private Elixir</div>
+        <h3 class="product-title">VOVO CATARAT ELIXIR</h3>
+        <p class="product-desc">Ənbər, nadir ud ağacı və zəfəran notları ilə zənginləşdirilmiş yüksək qalıcılıqlı eliksir.</p>
+        <div class="product-price">420 AZN</div>
+        <button class="add-btn" onclick="addToCart('VOVO CATARAT ELIXIR', 420)">Səbətə Əlavə Et</button>
+      </div>
+
+      <!-- Məhsul 3 -->
+      <div class="product-card" data-category="watches">
+        <span class="product-badge">Tourbillon</span>
+        <div class="product-visual">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <polygon points="50,12 82,30 82,70 50,88 18,70 18,30" stroke="#D4AF37" stroke-width="3" fill="#071336"/>
+            <circle cx="50" cy="50" r="22" stroke="#002FA7" stroke-width="3"/>
+            <circle cx="50" cy="62" r="8" stroke="#D4AF37" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="product-category">Grand Complication</div>
+        <h3 class="product-title">COBRA TOURBILLON 900</h3>
+        <p class="product-desc">Məhdud sayda istehsal olunmuş skelet mexanizmli və kobalt göy siferblatlı şah əsər.</p>
+        <div class="product-price">7,500 AZN</div>
+        <button class="add-btn" onclick="addToCart('COBRA TOURBILLON 900', 7500)">Səbətə Əlavə Et</button>
+      </div>
+
+      <!-- Məhsul 4 -->
+      <div class="product-card" data-category="fashion">
+        <span class="product-badge">Bespoke Leather</span>
+        <div class="product-visual">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <rect x="22" y="32" width="56" height="38" rx="6" stroke="#D4AF37" stroke-width="2.5" fill="#002FA7"/>
+            <line x1="22" y1="48" x2="78" y2="48" stroke="#D4AF37" stroke-width="1.5"/>
+            <circle cx="50" cy="48" r="4" fill="#FFFDD0"/>
+          </svg>
+        </div>
+        <div class="product-category">Exotic Leather</div>
+        <h3 class="product-title">ROYAL PYTHON CLUTCH</h3>
+        <p class="product-desc">Əl işi ilə hazırlanmış təbii piton dərisi və qızılı kilid mexanizmli kişi portmanatı.</p>
+        <div class="product-price">1,150 AZN</div>
+        <button class="add-btn" onclick="addToCart('ROYAL PYTHON CLUTCH', 1150)">Səbətə Əlavə Et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brend Haqqında -->
+  <section id="maison" class="section">
+    <div class="about-box">
+      <h3>MAISON VOVO CO</h3>
+      <p>2010-cu ildə Dubayda əsası qoyulmuş VOVO CO, müasir lüks anlayışını eksklüziv dizayn və qüsursuz keyfiyyətlə birləşdirir. Hər bir saat, ətir və dəri aksesuar fərdi zövq və yüksək statusun rəmzidir.</p>
+      <div class="signature">TƏSİSÇİ VƏ PREZİDENT: COBRA (T. Ə.)</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-logo">VOVO COLLECTION</div>
+    <p style="font-size: 12px; letter-spacing: 3px; color: var(--cream); margin-bottom: 24px;">DUBAI · BAKU · PRIVATE CLIENTELE</p>
+    <a href="https://wa.me/994500000000?text=Salam%2C%20VOVO%20COLLECTION%20kolleksiyası%20ilə%20maraqlanıram." target="_blank" class="btn-luxury">VIP WhatsApp Konsyerj</a>
+    <div class="footer-text">© 2026 VOVO CO LUXURY GROUP. BÜTÜN HÜQUQLAR QORUNUR.</div>
+  </footer>
+
+  <!-- Səbət Paneli -->
+  <div class="cart-modal" id="cart-modal">
+    <div>
+      <div class="cart-header">
+        <span style="font-family: 'Cinzel', serif; letter-spacing: 3px; color: var(--gold);">SƏBƏTİNİZ</span>
+        <button onclick="toggleCart()" style="background:none; border:none; color:white; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:18px; font-size:14px; letter-spacing:2px;">
+        <span>CƏMİ:</span>
+        <span id="cart-total" style="color:var(--gold);">0 AZN</span>
+      </div>
+      <button class="btn-luxury" style="width:100%; cursor:pointer;" onclick="checkoutWhatsApp()">Sifarişi Rəsmiləşdir</button>
+    </div>
+  </div>
+
+<script>
+  let cart = [];
+
+  function filterProducts(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function toggleCart() {
+    document.getElementById('cart-modal').classList.toggle('open');
+  }
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCart();
+    document.getElementById('cart-modal').classList.add('open');
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+  }
+
+  function updateCart() {
+    document.getElementById('cart-count').innerText = cart.length;
+    const container = document.getElementById('cart-items');
+    container.innerHTML = '';
+    let total = 0;
+
+    cart.forEach((item, idx) => {
+      total += item.price;
+      container.innerHTML += `
+        <div class="cart-item">
+          <div>
+            <div style="color:var(--cream);">${item.name}</div>
+            <div style="color:var(--gold); font-size:11px;">${item.price} AZN</div>
+          </div>
+          <button onclick="removeFromCart(${idx})" style="background:none; border:none; color:#ff6b6b; cursor:pointer;">Sil</button>
+        </div>
+      `;
+    });
+
+    document.getElementById('cart-total').innerText = total + ' AZN';
+  }
+
+  function checkoutWhatsApp() {
+    if (cart.length === 0) return;
+    let text = "Salam, VOVO COLLECTION saytından sifariş vermək istəyirəm:%0A";
+    let total = 0;
+    cart.forEach(item => {
+      text += `- ${item.name} (${item.price} AZN)%0A`;
+      total += item.price;
+    });
+    text += `Cəmi məbləğ: ${total} AZN`;
+    window.open(`https://wa.me/994500000000?text=${text}`, '_blank');
+  }
+</script>
+</body>
+</html>
